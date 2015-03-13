@@ -1,5 +1,3 @@
-## History / Motivation
-
 Before becoming a full-time, "regular" programmer in 2010, I worked for many
 years in software localization (L10n) and internationalization (i18n). As an
 i18n consultant, I examined clients' source code and came up with
