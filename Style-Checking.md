@@ -1,5 +1,3 @@
-## Style Checking
-
 I have enabled lint-like style checking for some of the languages, and I created a script under _shared_ called _lint.sh_ that can be used to exercise the style checking on one or more of the language versions. The script can be run with a language argument to run the style checker for that language, or without a language to run it for all languages. For languages that don't currently have style checking, the script will output a message to that effect.
 
 Running style checking requires installing the tools for most of the languages. Here's a list of what is currently being used:
