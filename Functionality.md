@@ -54,12 +54,13 @@ language. I have three rough functionality groups:
   - Print search results with container prefixes in filepath
 
 
-Here's the breakdown of languages for each group:
+Here's the rough breakdown of languages for each group:
 
 * __Group I__: all languages except C++
 * __Group II__: all languages except C++ and F#
 * __Groups II.b and III__: Go, Python, Scala
 
+To see more detail of what has and hasn't been implemented for each language, you can take a look at the [xsearch functionality tracker](https://docs.google.com/spreadsheets/d/1IGHJLNC8of12s3wkYqKOkC1_OrllQjc9u2sC1cTzwxI/edit?usp=sharing) Google spreadsheet I use to track progress.
 
 ### Code Structure
 
