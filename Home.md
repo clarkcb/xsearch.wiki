@@ -6,7 +6,7 @@ Welcome to the `xsearch` wiki! `xsearch` is a command line-based recursive file 
 * [Usage](https://github.com/clarkcb/xsearch/wiki/Usage)
 * [Functionality](https://github.com/clarkcb/xsearch/wiki/Functionality)
 * [Installation](https://github.com/clarkcb/xsearch/wiki/Installation)
-* Style Checking
+* [Style Checking](https://github.com/clarkcb/xsearch/wiki/Style-Checking)
 * Testing
 * Thoughts / Opinions
 * TODOs
