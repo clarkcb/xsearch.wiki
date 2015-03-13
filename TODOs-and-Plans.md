@@ -1,9 +1,11 @@
 My current TODOs:
 
+* Add concurrency to language versions that don't currently have it
+* Rewrite the Java version for Java 8
 * Rewrite the Python version for Python 3.x
-* Rewrite the Node.js version using more async/non-blocking calls
+* Add more async/non-blocking calls to the Node.js version
 * Switch from Maven to SBT for Scala
-* Take a look at performance optimizations in the various languages
+* Research and implement other performance optimizations in various languages
 * Implement a C++ version (?)
 
 Some longer-term and/or tentative TODOs:
