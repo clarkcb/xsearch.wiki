@@ -1,5 +1,3 @@
-## Usage
-
 To get the usage text you can run any language version of the utility without arguments. It should look similar to this:
 
 ```
