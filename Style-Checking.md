@@ -2,15 +2,17 @@ I have enabled lint-like style checking for some of the languages, and I created
 
 Running style checking requires installing the tools for most of the languages. Here's a list of what is currently being used:
 
-* C# - Nothing yet
-* Clojure - [eastwood](https://github.com/jonase/eastwood)
-* F# - Nothing yet
-* Go - The `go vet` command (included in the distribution)
-* Haskell - [HLint](http://community.haskell.org/~ndm/darcs/hlint/hlint.htm)
-* Java - [Checkstyle](http://checkstyle.sourceforge.net/)
-* Node - [JSHint](http://jshint.com/)
-* Perl - Nothing yet, although `use strict` and `use warnings` are in all Perl source files
-* PHP - Nothing yet (I looked at [PHPLint](http://www.icosaedro.it/phplint/) but it seemed problematic)
-* Python - [Pylint](http://www.pylint.org/)
-* Ruby - [ruby-lint](https://github.com/YorickPeterse/ruby-lint)
-* Scala - [Scalastyle](http://www.scalastyle.org/)
+| Language | Style Checker                                  |
+| -------- | ---------------------------------------------- |
+| C#       | Nothing yet                                    |
+| Clojure  | [eastwood](https://github.com/jonase/eastwood) |
+| F#       | Nothing yet                                    |
+| Go       | The `go vet` command (included in the distribution) |
+| Haskell  | [HLint](http://community.haskell.org/~ndm/darcs/hlint/hlint.htm) |
+| Java     | [Checkstyle](http://checkstyle.sourceforge.net/) |
+| Node     | [JSHint](http://jshint.com/) |
+| Perl     | Nothing yet, although `use strict` and `use warnings` are in all Perl source files |
+| PHP      | Nothing yet (I looked at [PHPLint](http://www.icosaedro.it/phplint/) but it seemed problematic) |
+| Python   | [Pylint](http://www.pylint.org/) |
+| Ruby     | [ruby-lint](https://github.com/YorickPeterse/ruby-lint) |
+| Scala    | [Scalastyle](http://www.scalastyle.org/) |
