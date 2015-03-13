@@ -1,0 +1,145 @@
+## Installation
+
+I cloned `xsearch` to this path: _~/src/git/xsearch_. This is important to know, because although I've tried to keep the them to a bare minimum, there are references to the path in some places in the code (e.g. in the shell scripts that run the various versions, and also in the test code) that reference this path and that will need to be adjusted to match a different clone location.
+
+To run the various language versions, I compile them (if necessary) and create a soft link to the executable or script under _~/bin_, which I have included in the `PATH` environment variable. For example, to run the Haskell version I compiled it and then created the following soft link:
+
+```
+$ cd ~/bin
+$ ln -s ~/src/git/xsearch/haskell/hssearch/dist/build/hssearch/hssearch
+```
+
+In some cases I have bash scripts under the root of some of the language versions to facilitate running that version. I will probably add more of these for consistency.
+
+For each language version that you want to compile/run, you will need to install the compilers/interpreters for those languages, unless the system already has them installed (e.g. Perl, PHP, Python and Ruby on Linux / OSX).
+
+I have a script under the _xsearch/shared_ directory called _build.sh_ that can be used to compile any or all of the compiled language versions. For example, you can build the Haskell version (after installing GHC) by running:
+
+```
+$ cd ~/src/git/xsearch
+$ ./shared/build.sh haskell
+```
+
+You can also run it without a language argument to build all compiled versions in one run.
+
+Below is some additional info on installing/running some of the specific language versions.
+
+
+#### C# / F# ####
+
+For writing the C# and F# code I use MS Visual Studio on a Windows 7 VM. To compile/run/test them I use the [Mono](http://www.mono-project.com/) environment installed on my OSX system. If you take a look at the _shared/build.sh_ script you will see this command to compile the C# version:
+
+```
+xbuild /p:Configuration=$CONFIGURATION $CSHARP_PATH/CsSearch/CsSearch.sln
+```
+
+Note that the `CONFIGURATION` variable is currently set to `Debug`, but this can be changed to `Release` to create a release build.
+
+To run `cssearch`, I created a soft link to a bash script under _CsSearch_:
+
+```
+$ cd ~/bin
+$ ln -s ~/src/git/xsearch/csharp/CsSearch/cssearch.sh cssearch
+```
+
+Note that the defined path in that script will need to be altered if `xsearch` is cloned to a different location than _~/src/git/xsearch_.
+
+This information is similarly applicable for the F# version.
+
+
+#### Clojure
+
+Although you can download Clojure from http://clojure.org/, you won't need to. Instead, retrieve the Leiningen build tool script from http://leiningen.org/ and run the `lein` command by itself to have it do a self-install of Clojure and Leiningen. After the initial install, running the `lein` by itself will show the options.
+
+Leiningen works similarly to Maven. There's `lein clean` to do clean up, `lein compile` to compile to class files, and `lein install` to install to the local _.m2_ repository. To build a jar with dependencies included, use the command `lein uberjar`.
+
+To run `cljsearch`, I created a soft link to a bash script under _cljsearch_:
+
+```
+$ cd ~/bin
+$ ln -s ~/src/git/xsearch/clojure/cljsearch/cljsearch
+```
+
+Note that the defined path in that script will need to be altered if `xsearch` is cloned to a different location than _~/src/git/xsearch_.
+
+
+#### Go
+
+You can download Go from http://golang.org/. After you have installed it you will have the `go` command available; run it by itself to get basic usage instructions.
+
+If you look in the _build.sh_ script in the `build_go()` function you will see this command to build `gosearch`:
+
+```
+go install elocale.com/clarkcb/xsearch/gosearch
+```
+
+Note also that I set the `GOPATH` environment variable in that function. This is important for Go because it expects it to be defined and point to a standard directory structure containing a _src_ directory with project-specific source directories under that.
+
+Note also that something called `gengosearchcode` is installed and ran before the `gosearch` install. This executable generates some go code files from xml that get used in `gosearch`.
+
+The compiled executable gets created under _go/bin_. To run `gosearch` I then create a soft link to it in my _~/bin_ directory:
+
+```
+$ cd ~/bin
+$ ln -s ~/src/git/xsearch/go/bin/gosearch
+```
+
+Alternatively, you could add `$GOPATH/bin` to `PATH`.
+
+
+#### Haskell
+
+You can download Haskell from http://www.haskell.org/. After you have run the installer you will have access to these commands:
+
+* `ghc` - the compiler
+* `ghci` - the REPL
+* `cabal` - a tool for building, packaging, and managing dependencies
+
+The `hssearch` version has a number of dependencies, which you will use `cabal` to download and install. To start, I recommend running these commands first:
+
+```
+$ cd ~/src/git/xsearch/haskell/hssearch
+$ cabal sandbox init
+```
+
+This will create a hidden directory called _.cabal-sandbox_, where the dependencies will be downloaded to and built. You can then try compiling from the same directory:
+
+```
+$ cabal build
+```
+
+`cabal` will complain about missing dependencies. You will need to install them. For example, for this specified dependency:
+
+```
+--dependency='timeit=timeit-1.0.0.0-b5d83acfe823666e0ea6354a3ae30d03'
+```
+
+Run this `cabal` command:
+
+```
+$ cabal install timeit
+```
+
+Once all dependencies satisfied, you should be able to build `hssearch` successfully with `cabal build`. This will create the `hssearch` executable under _dist/build/HsSearch/hssearch_, to which I then created a soft link under _~/bin_.
+
+
+#### Java / Scala
+
+Maven is the tool used to build and manage dependencies for the Java and Scala versions. You will find _pom.xml_ files at the roots of those source trees.
+
+To build the `javasearch` and `scalasearch` versions, it is recommended to use the _shared/build.sh_ script, because this script copies needed resource files (_filetypes.xml_ and _searchoptions.xml_) before running the `mvn clean package` command, which will create the executable jar under the _target_ directory.
+
+To run these versions I have bash scripts at their project levels - _javasearch_ and _scalasearch_ - to which I then create soft links under _~/bin_. Note that you will need to edit those scripts to change the path if `xsearch` is not cloned under _~/src/git/xsearch_.
+
+I do plan to switch the Scala version over to SBT but that hasn't happened yet.
+
+
+#### Perl / PHP / Python / Ruby
+
+Since Perl, PHP, Python and Ruby are interpreted languages, and since their interpreters are installed by default on most Unix-based systems, there's not much you will need to do to run these (on Windows you will need to download and install them from http://perl.org/, http://php.net/, http://www.python.org and http://www.ruby-lang.org/).
+
+I don't recall having to install any dependencies, it should just be a matter of running the scripts _plsearch.pl_, _phpsearch.php_,  _pysearch.py_ and _rbsearch.rb_. I created soft links to each of these in _~/bin_.
+
+I'm starting to work on creating installable packages of these versions, but I still have work to do on that.
+
+Also note: the python code is in 2.x style, I have not converted it to 3.x yet but I plan to.
