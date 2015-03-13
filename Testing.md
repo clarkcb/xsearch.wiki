@@ -24,7 +24,7 @@ Here is some language-specific unit test info:
 * Ruby - Ruby tests use [`test/unit`](http://ruby-doc.org/stdlib-1.8.7/libdoc/test/unit/rdoc/Test/Unit.html) and are run as regular Ruby scripts.
 * Scala - Scala tests use `JUnit` and [`scalatest`](http://www.scalatest.org/) and are run via the Maven command `mvn test`.
 
- #### Benchmark Testing
+#### Benchmark Testing
 
 I created the _shared/benchmark.py_ script to compare execution time across versions. The script defines a number of "scenarios" (sets of arguments to test different inputs and outputs) and the number of runs to perform. Each scenario is run the specified number of times for each language version, and the Unix `time` command is used to measure execution time. After each run, a table of times and ranks for each version is printed out. At the end of all runs for a given scenario, a totals and ranks table is printed for that scenario, and an aggregate totals and ranks table is printed at the end of all runs for all scenarios.
 
