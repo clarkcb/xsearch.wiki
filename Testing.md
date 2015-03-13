@@ -1,5 +1,3 @@
-## Testing
-
 I have implemented three different types of testing for almost all language versions: basic, unit, and benchmark. 
 
 #### Basic Testing
