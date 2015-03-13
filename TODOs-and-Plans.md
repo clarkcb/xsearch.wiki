@@ -1,5 +1,3 @@
-## TODOs and Plans
-
 My current TODOs:
 
 * Rewrite the Python version for Python 3.x
