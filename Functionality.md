@@ -1,5 +1,3 @@
-## Functionality
-
 The completeness of the functionality of the tool varies from language to
 language. I have three rough functionality groups:
 
