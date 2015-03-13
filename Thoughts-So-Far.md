@@ -1,5 +1,3 @@
-## Thoughts So Far
-
 I have found the experience of rewriting the tool in various languages mostly rewarding, for a number of reasons:
 
 * It seems to be a fairly effective way to learn or improve basic language knowledge/skills.
