@@ -7,7 +7,7 @@ My current TODOs:
 * Add more async/non-blocking calls to the Node.js version
 * Switch from Maven to SBT for Scala
 * Research and implement other performance optimizations in various languages
-* Implement a C++ version (?)
+* Implement C and/or C++ versions (?)
 
 Some longer-term and/or tentative TODOs:
 
@@ -23,8 +23,8 @@ I'm sure they will happen. I'm not entirely sure which languages I would do
 implementations for yet, but I have several different ideas for ones to choose:
 
 1. ~~Choose a language I (used to) know to see how quickly I can implement that
-   version.~~ I think I have run out of languages that I know or used to know
-   and haven't implemented the tool in (aside from 80's-era BASIC).
+   version.~~ After Groovy I will have exhausted this list (aside from 80's-era
+   BASIC, but that doesn't count here).
 2. Choose a language I don't know because it seems to be up-and-coming as well
    as interesting.
 3. Choose a language I don't know because it is different from other languages
@@ -46,6 +46,12 @@ Languages that I'm currently considering (listed alphabetically):
   approach when using Akka with Scala, and I liked how it worked. Other than
   that, it seems vaguely like Haskell but without types, which sounds bad but
   I'd like to try it out before writing it off.
+
+* [Groovy](http://www.groovy-lang.org/) [1] - I don't know Groovy well, but
+  I know it well enough to make for an interesting "How quickly could I 
+  implement the Groovy version?" exercise. Also, I'm interested to see how
+  its implementation compares performance-wise to the other JVM language
+  versions.
 
 * [OCaml](http://caml.inria.fr/ocaml/) [2] - I'm interested to compare OCaml to
   its close cousin F#, but also compare it to other functional languages that I
@@ -74,20 +80,26 @@ Languages that I'm currently considering (listed alphabetically):
   as well, so getting familiar with the TypeScript style does not seem like
   a waste of time.
 
-It is possible there will be other languages besides those, but there are some
-languages that I don't currently see myself ever doing or am quite sure I won't:
+Other than these languages there are also some "outlier" languages that I
+might consider in the future, given enough free time:
 
 * Ada
+* Forth
+* Julia
+* Lua
+* Objective-C
+* Scheme/Racket
+
+I'm sure there will be more added to the list. The next list is 
+languages that I'm fairly (or entirely) certain I'll never do
+implementations for:
+
 * Bash
 * Cobol
 * Delphi/Pascal
-* Forth
 * Fortran
-* Groovy
-* Lua
-* Objective-C
 * PowerShell
 * Rexx
-* Scheme/Racket
 * Tcl
 * VB
+* any of the [Esoteric programming languages](http://en.wikipedia.org/wiki/Esoteric_programming_language)
