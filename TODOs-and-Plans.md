@@ -53,6 +53,10 @@ Languages that I'm currently considering (listed alphabetically):
   its implementation compares performance-wise to the other JVM language
   versions.
 
+* [Hack](http://hacklang.org/) [2] - Hack is Facebook's enhancement of PHP.
+  It's features includes static typing and that it runs on the HHVM virtual
+  machine. I would like to compare its performance with the PHP version.
+
 * [OCaml](http://caml.inria.fr/ocaml/) [2] - I'm interested to compare OCaml to
   its close cousin F#, but also compare it to other functional languages that I
   have worked in, such as Haskell, and other functional/OO hybrid languages that
