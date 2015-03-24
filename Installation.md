@@ -1,21 +1,20 @@
-I cloned `xsearch` to this path: _~/src/git/xsearch_. This is important to know, because although I've tried to avoid them as much as possible, there are references to the path in some places in the code (e.g. in the shell scripts that run the various versions, and also in the test code) that will need to be adjusted to match a different clone location.
+I cloned `xsearch` to this path: _~/src/git/xsearch_. This is important to know, because although I've tried to avoid them as much as possible, there are references to the path in some places in the code (e.g. in the shell scripts that run the various versions, and also in the test code) that will need to be adjusted to match a different clone location. From here forward I will refer to the clone path as `$XSEARCH_HOME`.
 
 To run the various language versions, I compile them (when necessary) and create a soft link to the executable or script under _~/bin_, which I have included in the `PATH` environment variable. For example, to run the Haskell version I compiled it and then created the following soft link:
 
-```
+```sh
 $ cd ~/bin
-$ ln -s ~/src/git/xsearch/haskell/hssearch/dist/build/hssearch/hssearch
+$ ln -s $SEARCH_HOME/haskell/hssearch/dist/build/hssearch/hssearch
 ```
 
 In some cases I have bash scripts under the root of some of the language versions to facilitate running that version. I will probably add more of these for consistency.
 
 For each language version that you want to compile/run, you will need to install the compilers/interpreters for those languages, unless the system already has them installed (e.g. Perl, PHP, Python and Ruby on Linux / OSX).
 
-I have a script under the _xsearch/shared_ directory called _build.sh_ that can be used to compile any or all of the compiled language versions. For example, you can build the Haskell version (after installing GHC) by running:
+I have a script under the _`$XSEARCH_HOME`/shared_ directory called _build.sh_ that can be used to compile any or all of the compiled language versions. For example, you can build the Haskell version (after installing GHC) by running:
 
-```
-$ cd ~/src/git/xsearch
-$ ./shared/build.sh haskell
+```sh
+$ $XSEARCH_HOME/shared/build.sh haskell
 ```
 
 You can also run it without a language argument to build all compiled versions in one run.
@@ -27,7 +26,7 @@ Below is some additional info on installing/running some of the specific languag
 
 For writing the C# and F# code I use MS Visual Studio on a Windows 7 VM. To compile/run/test them I use the [Mono](http://www.mono-project.com/) environment installed on my OSX system. If you take a look at the _shared/build.sh_ script you will see this command to compile the C# version:
 
-```
+```sh
 xbuild /p:Configuration=$CONFIGURATION $CSHARP_PATH/CsSearch/CsSearch.sln
 ```
 
@@ -35,12 +34,10 @@ Note that the `CONFIGURATION` variable is currently set to `Debug`, but this can
 
 To run `cssearch`, I created a soft link to a bash script under _CsSearch_:
 
-```
+```sh
 $ cd ~/bin
-$ ln -s ~/src/git/xsearch/csharp/CsSearch/cssearch.sh cssearch
+$ ln -s $XSEARCH_HOME/csharp/CsSearch/cssearch.sh cssearch
 ```
-
-Note that the defined path in that script will need to be altered if `xsearch` is cloned to a different location than _~/src/git/xsearch_.
 
 This information is similarly applicable for the F# version.
 
@@ -53,12 +50,10 @@ Leiningen works similarly to Maven. There's `lein clean` to do clean up, `lein c
 
 To run `cljsearch`, I created a soft link to a bash script under _cljsearch_:
 
-```
+```sh
 $ cd ~/bin
-$ ln -s ~/src/git/xsearch/clojure/cljsearch/cljsearch
+$ ln -s $XSEARCH_HOME/clojure/cljsearch/cljsearch
 ```
-
-Note that the defined path in that script will need to be altered if `xsearch` is cloned to a different location than _~/src/git/xsearch_.
 
 
 #### Go
@@ -67,7 +62,7 @@ You can download Go from http://golang.org/. After you have installed it you wil
 
 If you look in the _build.sh_ script in the `build_go()` function you will see this command to build `gosearch`:
 
-```
+```sh
 go install elocale.com/clarkcb/xsearch/gosearch
 ```
 
@@ -77,9 +72,9 @@ Finally, note that something called `gengosearchcode` is installed and ran befor
 
 The compiled executable gets created under _go/bin_. To run `gosearch` I then create a soft link to it in my _~/bin_ directory:
 
-```
+```sh
 $ cd ~/bin
-$ ln -s ~/src/git/xsearch/go/bin/gosearch
+$ ln -s $XSEARCH_HOME/go/bin/gosearch
 ```
 
 Alternatively, you could add `$GOPATH/bin` to `PATH`.
@@ -95,14 +90,14 @@ You can download Haskell from http://www.haskell.org/. After you have run the in
 
 The `hssearch` version has a number of dependencies, which you will use `cabal` to download and install. To start, I recommend running these commands first:
 
-```
-$ cd ~/src/git/xsearch/haskell/hssearch
+```sh
+$ cd $XSEARCH_HOME/haskell/hssearch
 $ cabal sandbox init
 ```
 
 This will create a hidden directory called _.cabal-sandbox_, where the dependencies will be downloaded to and built. You can then try compiling from the same directory:
 
-```
+```sh
 $ cabal build
 ```
 
@@ -114,7 +109,7 @@ $ cabal build
 
 Run this `cabal` command:
 
-```
+```sh
 $ cabal install timeit
 ```
 
