@@ -3,7 +3,7 @@ The following table shows the list of programming languages that `xsearch` is cu
 | Language | Target Version | Editor/IDE                   |
 | -------- | -------------- | -----------------------------|
 | C#       | .NET 4.0       | Microsoft Visual Studio 2010 |
-| Clojure  | 1.6.0          | Sublime Text                 |
+| Clojure  | 1.6.0          | Sublime Text / Emacs         |
 | F#       | .NET 4.5       | Microsoft Visual Studio 2013 |
 | Go       | 1.4            | Sublime Text                 |
 | Haskell  | GHC 7.8.3      | Sublime Text                 |
