@@ -6,9 +6,10 @@ localizable (translated and built in different language versions). That role
 required being able to get up-to-speed on a client's source code, as well as
 being able to identify the areas of concern in the code, quickly.
 
-Naturally I used a lot of search tools in that job - find, grep, also text
-editor and system search utilities - and was finding that none of those were
-giving me exactly what I needed, which was a tool that had these features:
+I used a lot of file search tools in that job - `find`, `grep`, also text
+editor and system file search utilities - and was finding that none of those
+were giving me exactly what I needed, which was a tool that had all of these
+features:
 
 * Recursively search a given directory for files with lines matching a given
   (PCRE) regular expression
