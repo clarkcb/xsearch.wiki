@@ -1,4 +1,16 @@
-I have enabled lint-like style checking for some of the languages, and I created a script under _shared_ called _lint.sh_ that can be used to exercise the style checking on one or more of the language versions. The script can be run with a language argument to run the style checker for that language, or without a language to run it for all languages. For languages that don't currently have style checking, the script will output a message to that effect.
+Lint-like style checking has been implemented for some of the languages, and there is a script under _shared_ called _lint.sh_ that can be used to exercise the style checking on one or more of the language versions. For example, to run the style checking for Ruby, execute the following command (where `$XSEARCH_HOME` is the root path to where `xsearch` was cloned):
+
+```
+$ $XSEARCH_HOME/shared/lint.sh ruby
+```
+
+To run style checking for all languages for which it is implemented in one run, just execute the script without a language argument:
+
+```
+$ $XSEARCH_HOME/shared/lint.sh
+```
+
+For language versions that don't currently have style checking implemented, the script will output a message to that effect.
 
 Running style checking requires installing the tools for most of the languages. Here's a list of what is currently being used:
 
