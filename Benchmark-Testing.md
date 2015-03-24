@@ -23,7 +23,7 @@ I should mention some disclaimers at this point:
 
 * The versions vary in their levels of functionality, and that could certainly affect overall performance. Ideally all versions should have the same level of functionality for this test, and that is a long-term goal.
 * This is a command-line tool with a short lifecycle. Some languages are more suited for this particular scenario than others.
-* I can't make any claims about optimal code in any language version, but it is very likely that some versions are (currently) less optimally implemented than others.
+* I can't make any claims about optimal code in any language version, but one thing I know for certain is that some versions are (currently) less optimally implemented than others.
 * So far I have only run this script on my MacBook Pro running Yosemite. Different results are likely on other systems.
 
 Now some brief comments for each version:
