@@ -2,7 +2,8 @@ I have added unit tests for almost all of the languages, and I created the scrip
 
 Here is some language-specific unit test info:
 
-* C# - Tests use the [`NUnit`](http://www.nunit.org/) framework. The tests are in the same solution but different project, called _CsSearchTests_. They are run by executing the _CsSearchTests.exe_ executable compiled from that project. * Clojure - Tests use [`clojure.test`](https://clojure.github.io/clojure/clojure.test-api.html) and are run using the Leiningen command `lein test`.
+* C# - Tests use the [`NUnit`](http://www.nunit.org/) framework. The tests are in the same solution but different project, called _CsSearchTests_. They are run by executing the _CsSearchTests.exe_ executable compiled from that project.
+* Clojure - Tests use [`clojure.test`](https://clojure.github.io/clojure/clojure.test-api.html) and are run using the Leiningen command `lein test`.
 * F# - No tests yet
 * Go - Test files follow the standard naming convention: _[name]_test.go_. The tests use the [`testing`](http://golang.org/pkg/testing/) package. They are run using the `go test` command.
 * Haskell - Tests use the [`HUnit`](https://hackage.haskell.org/package/HUnit) framework, which must be installed using the `cabal install` command. Test suite configuration is done in the cabal configuration file. Tests are run via the `cabal test` command.
