@@ -1,6 +1,6 @@
-I cloned `xsearch` to this path: _~/src/git/xsearch_. This is important to know, because although I've tried to keep the them to a bare minimum, there are references to the path in some places in the code (e.g. in the shell scripts that run the various versions, and also in the test code) that reference this path and that will need to be adjusted to match a different clone location.
+I cloned `xsearch` to this path: _~/src/git/xsearch_. This is important to know, because although I've tried to avoid them as much as possible, there are references to the path in some places in the code (e.g. in the shell scripts that run the various versions, and also in the test code) that will need to be adjusted to match a different clone location.
 
-To run the various language versions, I compile them (if necessary) and create a soft link to the executable or script under _~/bin_, which I have included in the `PATH` environment variable. For example, to run the Haskell version I compiled it and then created the following soft link:
+To run the various language versions, I compile them (when necessary) and create a soft link to the executable or script under _~/bin_, which I have included in the `PATH` environment variable. For example, to run the Haskell version I compiled it and then created the following soft link:
 
 ```
 $ cd ~/bin
