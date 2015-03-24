@@ -2,7 +2,7 @@
 
 Welcome to the `xsearch` wiki! `xsearch` is a command line-based recursive file search utility written in a number of different languages (currently 12). Select from the links below for details.
 
-* [History / Motivation](https://github.com/clarkcb/xsearch/wiki/History---Motivation)
+* [Motivation](https://github.com/clarkcb/xsearch/wiki/Motivation)
 * [Usage](https://github.com/clarkcb/xsearch/wiki/Usage)
 * [Functionality](https://github.com/clarkcb/xsearch/wiki/Functionality)
 * [Installation](https://github.com/clarkcb/xsearch/wiki/Installation)
