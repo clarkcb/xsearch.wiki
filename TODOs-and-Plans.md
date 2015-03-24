@@ -67,6 +67,12 @@ Languages that I'm currently considering (listed alphabetically):
   I've been hearing, but from the little bit I've read about the language it
   looks like it'll be nice to work in when they work out the kinks.
 
+* [TypeScript](http://www.typescriptlang.org/) [3] - TypeScript is described
+  as a superset of JavaScript that you compile down to JavaScript. It includes
+  optional static typing, class and interface definitions, function types
+  and more. It sounds like the ECMAScript 6 standard will support a lot of these
+  as well, so getting familiar with the TypeScript style does not seem like
+  a waste of time.
 
 It is possible there will be other languages besides those, but there are some
 languages that I don't currently see myself ever doing or am quite sure I won't:
