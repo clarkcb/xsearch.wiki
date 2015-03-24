@@ -1,16 +1,16 @@
-`xsearch` is currently implemented in the following programming languages and versions:
+The following table shows the list of programming languages that `xsearch` is currently implemented in, the language versions that were targeted, and the editors/IDEs used.
 
-| Language | Target Version |
-| -------- | -------------- |
-| C#       | .NET 4.0       |
-| Clojure  | 1.6.0          |
-| F#       | .NET 4.5       |
-| Go       | 1.4            |
-| Haskell  | GHC 7.8.3      |
-| Java     | 1.6.0_33       |
-| Node     | v0.12.0        |
-| Perl     | v5.18.2        |
-| PHP      | 5.5.14         |
-| Python   | 2.7.9          |
-| Ruby     | 2.0.0p481      |
-| Scala    | 2.9.2          |
+| Language | Target Version | Editor/IDE                   |
+| -------- | -------------- | -----------------------------|
+| C#       | .NET 4.0       | Microsoft Visual Studio 2010 |
+| Clojure  | 1.6.0          | Sublime Text                 |
+| F#       | .NET 4.5       | Microsoft Visual Studio 2013 |
+| Go       | 1.4            | Sublime Text                 |
+| Haskell  | GHC 7.8.3      | Sublime Text                 |
+| Java     | 1.6.0_33       | IntelliJ IDEA 14             |
+| Node     | v0.12.0        | Sublime Text                 |
+| Perl     | v5.18.2        | Sublime Text                 |
+| PHP      | 5.5.14         | Sublime Text                 |
+| Python   | 2.7.9          | Sublime Text                 |
+| Ruby     | 2.0.0p481      | Sublime Text                 |
+| Scala    | 2.9.2          | IntelliJ IDEA 14             |
