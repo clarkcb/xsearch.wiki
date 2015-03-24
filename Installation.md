@@ -31,7 +31,7 @@ For writing the C# and F# code I use MS Visual Studio on a Windows 7 VM. To comp
 xbuild /p:Configuration=$CONFIGURATION $CSHARP_PATH/CsSearch/CsSearch.sln
 ```
 
-Note that the `CONFIGURATION` variable is currently set to `Debug`, but this can be changed to `Release` to create a release build.
+Note that the `CONFIGURATION` variable is currently set to `Debug`, but this can be changed in the script to `Release` to create a release build.
 
 To run `cssearch`, I created a soft link to a bash script under _CsSearch_:
 
@@ -47,7 +47,7 @@ This information is similarly applicable for the F# version.
 
 #### Clojure
 
-Although you can download Clojure from http://clojure.org/, you won't need to. Instead, retrieve the Leiningen build tool script from http://leiningen.org/ and run the `lein` command by itself to have it do a self-install of Clojure and Leiningen. After the initial install, running the `lein` by itself will show the options.
+Although you can download Clojure from http://clojure.org/, you won't need to. Instead, retrieve the Leiningen build tool script from http://leiningen.org/ and run the `lein` command by itself to have it do a self-install of Clojure and Leiningen. After the initial install, running the `lein` command by itself will show the options.
 
 Leiningen works similarly to Maven. There's `lein clean` to do clean up, `lein compile` to compile to class files, and `lein install` to install to the local _.m2_ repository. To build a jar with dependencies included, use the command `lein uberjar`.
 
@@ -73,7 +73,7 @@ go install elocale.com/clarkcb/xsearch/gosearch
 
 Note also that I set the `GOPATH` environment variable in that function. This is important for Go because it expects it to be defined and point to a standard directory structure containing a _src_ directory with project-specific source directories under that.
 
-Note also that something called `gengosearchcode` is installed and ran before the `gosearch` install. This executable generates some go code files from xml that get used in `gosearch`.
+Finally, note that something called `gengosearchcode` is installed and ran before the `gosearch` install. This executable generates some Go code files from xml that get used in `gosearch` (filetypes and searchoptions).
 
 The compiled executable gets created under _go/bin_. To run `gosearch` I then create a soft link to it in my _~/bin_ directory:
 
@@ -125,7 +125,7 @@ Once all dependencies satisfied, you should be able to build `hssearch` successf
 
 Maven is the tool used to build and manage dependencies for the Java and Scala versions. You will find _pom.xml_ files at the roots of those source trees.
 
-To build the `javasearch` and `scalasearch` versions, it is recommended to use the _shared/build.sh_ script, because this script copies needed resource files (_filetypes.xml_ and _searchoptions.xml_) before running the `mvn clean package` command, which will create the executable jar under the _target_ directory.
+To build the `javasearch` and `scalasearch` versions, it is recommended to use the _shared/build.sh_ script, because this script copies over needed resource files (_filetypes.xml_ and _searchoptions.xml_) from _shared_ before running the `mvn clean package` command, which will create the executable jar under the _target_ directory.
 
 To run these versions I have bash scripts at their project levels - _javasearch_ and _scalasearch_ - to which I then create soft links under _~/bin_. Note that you will need to edit those scripts to change the path if `xsearch` is not cloned under _~/src/git/xsearch_.
 
