@@ -4,7 +4,7 @@ To run the various language versions, I compile them (when necessary) and create
 
 ```sh
 $ cd ~/bin
-$ ln -s $SEARCH_HOME/haskell/hssearch/dist/build/hssearch/hssearch
+$ ln -s $XSEARCH_HOME/haskell/hssearch/dist/build/hssearch/hssearch
 ```
 
 In some cases I have bash scripts under the root of some of the language versions to facilitate running that version. I will probably add more of these for consistency.
