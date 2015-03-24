@@ -57,7 +57,7 @@ Languages that I'm currently considering (listed alphabetically):
   positioned as replacement for C/++ with functional aspects, so maybe a little
   like Go + functional? I'm not sure but I'm curious.
 
-* [Squeak](http://en.wikipedia.org/wiki/Squeak) [3] - I have known some
+* [Squeak](http://www.squeak.org/) [3] - I have known some
   developers who worked in Smalltalk professionally, and they were huge fans of
   it. As the OO language that influenced the rest I'm pretty interested to see
   what it's like too.
