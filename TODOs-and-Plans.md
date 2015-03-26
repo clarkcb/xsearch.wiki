@@ -13,7 +13,7 @@
 ## Longer-term / Tentative TODOs
 
 * Implement archive file searching in versions that don't currently have it
-* Add new features (ideas pop up periodically but no list exists currently)
+* [Add new features](https://github.com/clarkcb/xsearch/wiki/New-Feature-Wishlist)
 * Internationalize -- this used to be my job, so even though
   it seems like overkill in some respects it also feels like something I
   *should* do.
