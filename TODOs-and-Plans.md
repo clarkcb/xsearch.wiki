@@ -1,4 +1,4 @@
-My current TODOs:
+## Current TODOs
 
 * Upgrade Scala target version from 2.9.2 to 2.11.x
 * Rewrite the Java version for Java 8
@@ -7,24 +7,31 @@ My current TODOs:
 * Add more async/non-blocking calls to the Node.js version
 * Switch from Maven to SBT for Scala
 * Research and implement other performance optimizations in various languages
+  (starting with the lesser performers in the benchmark results)
 * Implement C and/or C++ versions (?)
 
-Some longer-term and/or tentative TODOs:
+## Longer-term / Tentative TODOs
 
 * Implement archive file searching in versions that don't currently have it
 * Add new features (ideas pop up periodically but no list exists currently)
-* Internationalize the versions (???) -- this used to be my job, so even though
+* Internationalize -- this used to be my job, so even though
   it seems like overkill in some respects it also feels like something I
   *should* do.
+* Localize -- I can't "prove" a version is internationalized unless it can
+  be properly localized, right? I might have to cheat and do a pseudotranslated
+  version.
+* Other language rewrites -- I'm not in a huge hurry to do more rewrites,
+  but I am mulling over other language options for when I'm ready to tackle
+  another rewrite. More on that below.
 
+### Other Language Choices
 
-Other than that, I don't have specific plans for other language rewrites, but
-I'm sure they will happen. I'm not entirely sure which languages I would do
-implementations for yet, but I have several different ideas for ones to choose:
+These are the criteria I've come up with for which other language candidates to
+choose from:
 
-1. ~~Choose a language I (used to) know to see how quickly I can implement that
-   version.~~ After Groovy I will have exhausted this list (aside from 80's-era
-   BASIC, but that doesn't count here).
+1. ~~Choose a language I (kind of or used to) know to see how quickly I can implement
+   that version.~~ After Groovy I will have exhausted this list (aside from 80's-era
+   BASIC, but I feel like that one shouldn't count).
 2. Choose a language I don't know because it seems to be up-and-coming as well
    as interesting.
 3. Choose a language I don't know because it is different from other languages
@@ -36,16 +43,17 @@ Languages that I'm currently considering (listed alphabetically):
 * [Common Lisp](http://en.wikipedia.org/wiki/Common_Lisp) [3] - After some
   exposure to Clojure and Scheme/Racket, I've become intrigued with the Lisp
   family. I'm interested in learning about macros, and also interested to see
-  how the language's multiparadigm nature plays out.
+  how the language's multi-paradigm nature plays out.
 
 * [D](http://dlang.org/) [2] - I know next to nothing about D, other than it is
-  intended as a replacement for C/C++ and it has a small but loyal following.
+  intended as a replacement for C/C++ and it has a small but loyal following,
+  and apparently also the attention of at least one big player (Facebook).
 
 * [Erlang](http://www.erlang.org/) [3] - I'm most interested in the message
   passing feature of Erlang. I had a small amount of exposure to a similar
   approach when using Akka with Scala, and I liked how it worked. Other than
-  that, it seems vaguely like Haskell but without types, which sounds bad but
-  I'd like to try it out before writing it off.
+  that, it seems vaguely like Haskell but without types, which doesn't sound
+  good, but I'd like to at least give it an earnest try before writing it off.
 
 * [Groovy](http://www.groovy-lang.org/) [1] - I don't know Groovy well, but
   I know it well enough to make for an interesting "How quickly could I 
@@ -54,7 +62,7 @@ Languages that I'm currently considering (listed alphabetically):
   versions.
 
 * [Hack](http://hacklang.org/) [2] - Hack is Facebook's enhancement of PHP.
-  It's features includes static typing and that it runs on the HHVM virtual
+  Its features include static typing and that it runs on the HHVM virtual
   machine. I would like to compare its performance with the PHP version.
 
 * [OCaml](http://caml.inria.fr/ocaml/) [2] - I'm interested to compare OCaml to
@@ -67,10 +75,9 @@ Languages that I'm currently considering (listed alphabetically):
   positioned as replacement for C/++ with functional aspects, so maybe a little
   like Go + functional? I'm not sure but I'm curious.
 
-* [Squeak](http://www.squeak.org/) [3] - I have known some
-  developers who worked in Smalltalk professionally, and they were huge fans of
-  it. As the OO language that influenced the rest I'm pretty interested to see
-  what it's like too.
+* [Squeak](http://www.squeak.org/) [3] - I have known some developers who worked
+  in Smalltalk professionally, and they were huge fans of it. As the OO language
+  that influenced the rest I'm pretty interested to see what it's like too.
 
 * [Swift](https://developer.apple.com/swift/) [2] - Another functional/OO hybrid,
   Apple's replacement for Objective C isn't quite ready for primetime from what
@@ -78,7 +85,7 @@ Languages that I'm currently considering (listed alphabetically):
   looks like it'll be nice to work in when they work out the kinks.
 
 * [TypeScript](http://www.typescriptlang.org/) [3] - TypeScript is described
-  as a superset of JavaScript that you compile down to JavaScript. It includes
+  as a "superset of JavaScript" that you compile down to JavaScript. It includes
   optional static typing, class and interface definitions, function types
   and more. It sounds like the ECMAScript 6 standard will support a lot of these
   as well, so getting familiar with the TypeScript style does not seem like
@@ -98,7 +105,9 @@ I'm sure there will be more added to the list. The next list is
 languages that I'm fairly (or entirely) certain I'll never do
 implementations for:
 
+* Assembly
 * Bash
+* BASIC
 * Cobol
 * Delphi/Pascal
 * Fortran
