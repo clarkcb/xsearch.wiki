@@ -126,6 +126,25 @@ To run these versions I have bash scripts at their project levels - _javasearch_
 
 I do plan to switch the Scala version over to SBT but that hasn't happened yet.
 
+#### Node.js
+
+You must install the Node.js platform to run Node.js JavaScript applications. There are two options for installing Node.js, depending on your OS:
+
+1. (any OS) Visit https://nodejs.org and click on the INSTALL button. That will download an installer that can be run to install Node.js.
+2. (OSX) Install via Homebrew using this Terminal command (assumes you already have Homebrew installed, see http://brew.sh if not):
+
+```sh
+$ sudo brew install node
+```
+
+Once installed, you will also need to install a `nodesearch` dependency before you can run it:
+
+```sh
+$ cd $XSEARCH_HOME/node
+$ npm install dom-js
+```
+
+Once that install is complete, you should see a new _node_modules_ directory under the _node_ directory. At this point you should be able to run `nodesearch`; enter `nodesearch` by itself on the command line and you should see the usage text for that version.
 
 #### Perl / PHP / Python / Ruby
 
