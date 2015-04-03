@@ -1,6 +1,6 @@
 ## Current TODOs
 
-* Upgrade Scala target version from 2.9.2 to 2.11.x
+* ~~Upgrade Scala target version from 2.9.2 to 2.11.x~~
 * Rewrite the Java version for Java 8
 * Rewrite the Python version for Python 3.x
 * Add concurrency to language versions that don't currently have it
