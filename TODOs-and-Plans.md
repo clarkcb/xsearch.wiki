@@ -8,10 +8,12 @@
 * Switch from Maven to SBT for Scala
 * Research and implement other performance optimizations in various languages
   (starting with the lesser performers in the benchmark results)
-* Implement C and/or C++ versions (?)
+* Add language versions used where they are referenced, especially
+  for test results
 
 ## Longer-term / Tentative TODOs
 
+* Implement C and/or C++ versions
 * Implement archive file searching in versions that don't currently have it
 * [Add new features](https://github.com/clarkcb/xsearch/wiki/New-Feature-Wishlist)
 * Internationalize -- this used to be my job, so even though
