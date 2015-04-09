@@ -1,4 +1,8 @@
-I created the _shared/benchmark.py_ script to compare execution time across versions. The script defines a number of "scenarios" (sets of arguments to test different inputs and outputs) and the number of runs to perform. Each scenario is run the specified number of times for each language version, and the Unix `time` command is used to measure execution time. After each run, a table of times and ranks for each version is printed out. At the end of all runs for a given scenario, a totals and ranks table is printed for that scenario, and an aggregate totals and ranks table is printed at the end of all runs for all scenarios.
+__NOTE:__ Since upgrading Go to version 1.4, the Go version (`gosearch`) is now the fastest, slightly faster than the Haskell version (`hssearch`). The content below was written before this upgrade. I will update this page with new results and reactions soon.
+
+<hr>
+
+I created the _shared/benchmark.py_ script to compare execution time across versions. The script defines a number of "scenarios" (sets of arguments to test different search parameters) and the number of runs to perform. Each scenario is run the specified number of times for each language version, and the Unix `time` command is used to measure execution time. After each run, a table of times and ranks for each version is printed out. At the end of all runs for a given scenario, a totals and ranks table is printed for that scenario, and an aggregate totals and ranks table is printed at the end of all runs for all scenarios.
 
 The results that I have seen so far from this testing have been somewhat surprising. Here's an example aggregate totals table resulting from 3 scenarios with 10 runs each:
 
