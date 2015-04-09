@@ -51,11 +51,18 @@ Languages that I'm currently considering (listed alphabetically):
   intended as a replacement for C/C++ and it has a small but loyal following,
   and apparently also the attention of at least one big player (Facebook).
 
+* [Elixir](http://elixir-lang.org/) [2,3] - I was tempted to combine this entry
+  with the Erlang entry, since is sort of derived from Erlang and runs on the
+  Erlang VM, but it is its own language, and it looks interesting and seems to
+  be gaining some traction. My current feeling is, if I do an implementation in
+  one I won't do it in the other, but that might depend on how fast I can
+  put an implementation together.
+
 * [Erlang](http://www.erlang.org/) [3] - I'm most interested in the message
   passing feature of Erlang. I had a small amount of exposure to a similar
   approach when using Akka with Scala, and I liked how it worked. Other than
   that, it seems vaguely like Haskell but without types, which doesn't sound
-  good, but I'd like to at least give it an earnest try before writing it off.
+  great, but I feel like I should give it a try before passing judgment.
 
 * [Groovy](http://www.groovy-lang.org/) [1] - I don't know Groovy well, but
   I know it well enough to make for an interesting "How quickly could I 
@@ -97,8 +104,8 @@ Other than these languages there are also some "outlier" languages that I
 might consider in the future, given enough free time:
 
 * Ada
-* Forth
 * Julia
+* Kotlin
 * Lua
 * Objective-C
 * Scheme/Racket
@@ -110,8 +117,11 @@ implementations for:
 * Assembly
 * Bash
 * BASIC
+* Boo
 * Cobol
 * Delphi/Pascal
+* Eiffel
+* Forth
 * Fortran
 * PowerShell
 * Rexx
