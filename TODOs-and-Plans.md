@@ -8,8 +8,8 @@
 * Switch from Maven to SBT for Scala
 * Research and implement other performance optimizations in various languages
   (starting with the lesser performers in the benchmark results)
-* Add language versions used where they are referenced, especially
-  for test results
+* ~~Specify which language versions are used~~
+* Define an actual version of the tool (the output from `xsearch -V`)
 
 ## Longer-term / Tentative TODOs
 
