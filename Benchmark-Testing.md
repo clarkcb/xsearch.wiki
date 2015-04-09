@@ -2,7 +2,7 @@ __NOTE:__ Since upgrading Go to version 1.4, the Go version (`gosearch`) is now 
 
 <hr>
 
-I created the _shared/benchmark.py_ script to compare execution time across versions. The script defines a number of "scenarios" (sets of arguments to test different search parameters) and the number of runs to perform. Each scenario is run the specified number of times for each language version, and the Unix `time` command is used to measure execution time. After each run, a table of times and ranks for each version is printed out. At the end of all runs for a given scenario, a totals and ranks table is printed for that scenario, and an aggregate totals and ranks table is printed at the end of all runs for all scenarios.
+The _shared/benchmark.py_ script was created to compare execution time across versions. The script defines a number of "scenarios" (sets of arguments to test different search parameters) and the number of runs to perform. Each scenario is run the specified number of times for each language version, and the Unix `time` command is used to measure execution time. After each run, a table of times and ranks for each version is printed out. At the end of all runs for a given scenario, a totals and ranks table is printed for that scenario, and an aggregate totals and ranks table is printed at the end of all runs for all scenarios.
 
 The results that I have seen so far from this testing have been somewhat surprising. Here's an example aggregate totals table resulting from 3 scenarios with 10 runs each:
 
@@ -25,7 +25,7 @@ scalasearch  24.26  0.81   11  2.31  0.08    6  32.16  1.07   11   58.73  1.96  
 
 I should mention some disclaimers at this point:
 
-* The versions vary in their levels of functionality, and that could certainly affect overall performance. Ideally all versions should have the same level of functionality for this test, and that is a long-term goal.
+* The versions vary in their levels of implemented functionality, and that could certainly affect overall performance. Ideally all versions should have the same level of functionality for this test, and that is a long-term goal.
 * This is a command-line tool with a short lifecycle. Some languages are more suited for this particular scenario than others.
 * I can't make any claims about optimal code in any language version, but one thing I know for certain is that some versions are (currently) less optimally implemented than others.
 * So far I have only run this script on my MacBook Pro running Yosemite. Different results are likely on other systems.
