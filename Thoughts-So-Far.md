@@ -12,9 +12,9 @@ I have found the experience of rewriting the tool in various languages mostly re
 
 So how do the different language versions compare? Here's my biased list of current favorites:
 
-* __hssearch__ - I really like the succintness of the Haskell code, and the readability is better than I thought it would be. Also, this version is the fastest. Perhaps that isn't too surprising, since Haskell and Go are the two natively compiled languages, but I'm a little surprised by how fast it is, and especially that is is quite a bit faster than the Go version, even without me having done any performance optimizations (concurrency, etc.).
+* __hssearch__ - I really like the succinctness of the Haskell code, and the readability is better than I thought it would be. Also, this version is the fastest. Perhaps that isn't too surprising, since Haskell and Go are the two natively compiled languages, but I'm a little surprised by how fast it is, and especially that it is at least as fast as the Go version, even without me having done any performance optimizations (concurrency, etc.).
 
-* __gosearch__ - This version is also very fast, but I expected it to be the fastest, given that it is natively compiled but also that I added concurrency. In fact, it's the only language version that I have added concurrency to (so far), mainly because channels make it easy. Also, the available standard library packages made it fairly easy to implement some of the more advanced features, like archive file searching.
+* __gosearch__ - This version is also very fast and sometimes the fastest, which I expected, given that it is natively compiled but also that I added concurrency. In fact, it's the only language version that I have added concurrency to (so far), mainly because channels make it easy. Also, the available standard library packages made it fairly easy to implement some of the more advanced features, like archive file searching.
 
 * __scalasearch__ - I first wrote this version when I wanted to learn Scala and was looking at a possible Scala development opportunity. I did end up working in it professionally for several years, and in that time my functional language skills improved a fair amount, and it's been interesting for me to see how this version has evolved. I should mention that this version is one of the slower ones based on what I've seen so far, which is probably partially due to JVM startup time, but I'm also certain that there are a number of optimizations that can be done in the code.
 
@@ -54,11 +54,11 @@ Here are some thoughts on each language that I have done implementations for so 
 
 As far as what my ideal language looks like, here's my list of optimal features:
 
-* Functional - Now that I have become familiar with functional programming, I find myself wanting to use that style as much as possible (where applicable and within reason of course). I don't mean to say that a language has to be 100% functional, but just provide non-trival "functional functionality".
+* Functional - Now that I have become familiar with functional programming, I find myself wanting to use that style as much as possible (where applicable and within reason of course). I don't mean to say that a language has to be 100% functional, but just provide non-trivial "functional functionality".
 
 * Statically-typed - The more I program the more I find myself annoyed when working in a dynamically typed language because I can't always immediately tell the type of a variable or the return type of a function. Also, dynamic typing seems more error-prone.
 
-* Generics - Unless I'm in a dynamically-typed language, I find generics (or something that achieves the same result) to be a near must-have. I shouldn't have to rewrite the same function each time I want to get the same functionality for different input types.
+* Generics - Unless I'm in a dynamically-typed language, I find generics (or something that achieves the same result) to be a near must-have. I shouldn't have to rewrite the same function each time I want to get the same functionality for collections of different types, for example.
 
 * Object-oriented - Give me functional over imperative, but I would still like to be able to create classes, etc. Yes, you can get a lot of that with structs and records, and Haskell taught me that OO wasn't absolutely essential, but I still like it enough to miss it a little in a non-OO language.
 
@@ -79,9 +79,9 @@ Based on these features, the overall "winners" for me so far are:
  - Generics - Haskell's type system achieves this result (and more)
  - Object-oriented - no
  - Robust library - not sure yet
- - Quick to develop in - yes, although it took a while to get there
+ - Quick to develop in - definitely not at first, needed lots of knowledge and experience
  - Comfortable - getting there
- - High-perormance - yes
+ - High-performance - yes
 
 2. Go
  - Functional - no
@@ -91,7 +91,7 @@ Based on these features, the overall "winners" for me so far are:
  - Robust library - seems to be
  - Quick to develop in - yes, surprisingly so
  - Comfortable - fairly
- - High-perormance - yes
+ - High-performance - yes
 
 
 to be continued . . . 
