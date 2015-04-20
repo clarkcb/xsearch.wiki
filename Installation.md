@@ -7,14 +7,14 @@ $ cd ~/bin
 $ ln -s $XSEARCH_HOME/haskell/hssearch/dist/build/hssearch/hssearch
 ```
 
-In some cases I have bash scripts under the root of some of the language versions to facilitate running that version. I will probably add more of these for consistency.
+In some cases there are bash scripts under the root of some of the language versions to facilitate running that version. I will probably add more of these for consistency.
 
 For each language version that you want to compile/run, you will need to install the compilers/interpreters for those languages, unless the system already has them installed (e.g. Perl, PHP, Python and Ruby on Linux / OSX).
 
-I have a script under the _`$XSEARCH_HOME`/shared_ directory called _build.sh_ that can be used to compile any or all of the compiled language versions. For example, you can build the Haskell version (after installing GHC) by running:
+There is a script under the _`$XSEARCH_HOME`/scripts_ directory called _build.sh_ that can be used to compile any or all of the compiled language versions. For example, you can build the Haskell version (after installing GHC) by running:
 
 ```sh
-$ $XSEARCH_HOME/shared/build.sh haskell
+$ $XSEARCH_HOME/scripts/build.sh haskell
 ```
 
 You can also run it without a language argument to build all compiled versions in one run.
@@ -24,7 +24,7 @@ Below is some additional info on installing/running some of the specific languag
 
 #### C# / F# ####
 
-For writing the C# and F# code I use MS Visual Studio on a Windows 7 VM. To compile/run/test them I use the [Mono](http://www.mono-project.com/) environment installed on my OSX system. If you take a look at the _shared/build.sh_ script you will see this command to compile the C# version:
+For writing the C# and F# code I use MS Visual Studio on a Windows 7 VM. To compile/run/test them I use the [Mono](http://www.mono-project.com/) environment installed on my OSX system. If you take a look at the _scripts/build.sh_ script you will see this command to compile the C# version:
 
 ```sh
 xbuild /p:Configuration=$CONFIGURATION $CSHARP_PATH/CsSearch/CsSearch.sln
@@ -120,7 +120,7 @@ Once all dependencies satisfied, you should be able to build `hssearch` successf
 
 Maven is the tool used to build and manage dependencies for the Java and Scala versions. You will find _pom.xml_ files at the roots of those source trees.
 
-To build the `javasearch` and `scalasearch` versions, it is recommended to use the _shared/build.sh_ script, because this script copies over needed resource files (_filetypes.xml_ and _searchoptions.xml_) from _shared_ before running the `mvn clean package` command, which will create the executable jar under the _target_ directory.
+To build the `javasearch` and `scalasearch` versions, it is recommended to use the _scripts/build.sh_ script, because this script copies over needed resource files (_filetypes.xml_ and _searchoptions.xml_) from _shared_ before running the `mvn clean package` command, which will create the executable jar under the _target_ directory.
 
 To run these versions I have bash scripts at their project levels - _javasearch_ and _scalasearch_ - to which I then create soft links under _~/bin_. Note that you will need to edit those scripts to change the path if `xsearch` is not cloned under _~/src/git/xsearch_.
 
