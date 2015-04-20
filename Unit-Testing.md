@@ -1,4 +1,4 @@
-I have added unit tests for almost all of the languages, and I created the script _shared/unittest.sh_ to provide a common interface for running the tests for the various language implementations, or for running all tests for all languages at once.
+I have added unit tests for almost all of the languages, and I created the script _scripts/unittest.sh_ to provide a common interface for running the tests for the various language implementations, or for running all tests for all languages at once.
 
 Here is some language-specific unit test info:
 
