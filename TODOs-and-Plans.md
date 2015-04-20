@@ -76,8 +76,8 @@ Languages that I'm currently considering (listed alphabetically):
   machine. I would like to compare its performance with the PHP version.
 
 * [OCaml](http://caml.inria.fr/ocaml/) [2] - I'm interested to compare OCaml to
-  its close cousin F#, but also compare it to other functional languages that I
-  have worked in, such as Haskell, and other functional/OO hybrid languages that
+  its cousin F#, but also compare it to other functional languages that I have
+  worked in, such as Haskell, and other functional/OO hybrid languages that
   I have worked in, such as Scala.
 
 * [Rust](http://www.rust-lang.org/) [2,3] - I don't know much about Rust yet,
