@@ -60,17 +60,27 @@ $ ln -s $XSEARCH_HOME/clojure/cljsearch/cljsearch
 
 You can download Go from http://golang.org/. After you have installed it you will have the `go` command available; run it by itself to get basic usage instructions.
 
-If you look in the _build.sh_ script in the `build_go()` function you will see this command to build `gosearch`:
+The "Go work model" is to set a specific, central location on your system for all Go code development and set a `$GOPATH` environment variable that points to that location. Go will expect to find the source files for your projects under a _src_ directory under the `$GOPATH`. You will need to set the `$GOPATH` environment variable to the _`$XSEARCH_HOME`/go_ directory to build the Go version of `xsearch` (`gosearch`).
+
+`gosearch` also has one 3rd-party dependency, which you will have to retrieve before you can build. Run the following commands to do that.
 
 ```sh
-go install elocale.com/clarkcb/xsearch/gosearch
+$ cd $GOPATH/src
+$ go get github.com/pmylund/sortutil
 ```
 
-Note also that I set the `GOPATH` environment variable in that function. This is important for Go because it expects it to be defined and point to a standard directory structure containing a _src_ directory with project-specific source directories under that.
+After that runs you should see a _github.com_ directory alongside the _elocale.com_ directory under _src_. Now you can proceed to building the `go` version.
 
-Finally, note that something called `gengosearchcode` is installed and ran before the `gosearch` install. This executable generates some Go code files from xml that get used in `gosearch` (filetypes and searchoptions).
+To build the `go` version, run the _build.sh_ script under the _scripts_ directory (under the _xsearch_ root directory) like so:
 
-The compiled executable gets created under _go/bin_. To run `gosearch` I then create a soft link to it in my _~/bin_ directory:
+```sh
+$ cd $XSEARCH_HOME/scripts
+$ ./build.sh go
+```
+
+This script does several things to build `gosearch`; to see what it is doing take a look at the `build_go()` function in the _build.sh_ script.
+
+The compiled executable gets created under _`$GOPATH`/bin_. To run `gosearch`, I created a soft link to it in my _~/bin_ directory:
 
 ```sh
 $ cd ~/bin
