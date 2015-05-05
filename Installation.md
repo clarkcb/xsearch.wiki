@@ -158,10 +158,20 @@ Once that install is complete, you should see a new _node_modules_ directory und
 
 #### Perl / PHP / Python / Ruby
 
-Since Perl, PHP, Python and Ruby are interpreted languages, and since their interpreters are installed by default on most Unix-based systems, there's not much you will need to do to run these (on Windows you will need to download and install them from http://perl.org/, http://php.net/, http://www.python.org and http://www.ruby-lang.org/).
+Since Perl, PHP, Python and Ruby are interpreted languages, and since their interpreters are installed by default on most Unix-based systems (including OSX), running these language versions on those systems should just be a matter of calling the _plsearch.pl_, _phpsearch.php_,  _pysearch.py_ and _rbsearch.rb_ scripts, respectively. You might consider creating soft links to the scripts, like so:
 
-I don't recall having to install any dependencies, it should just be a matter of running the scripts _plsearch.pl_, _phpsearch.php_,  _pysearch.py_ and _rbsearch.rb_. I created soft links to each of these in _~/bin_.
+```sh
+$ cd ~/bin
+$ ln -s $XSEARCH_PATH/perl/plsearch/plsearch.pl
+$ ln -s $XSEARCH_PATH/php/phpsearch/phpsearch.php
+$ ln -s $XSEARCH_PATH/python/pysearch/pysearch.py
+$ ln -s $XSEARCH_PATH/ruby/rbsearch/rbsearch.rb
+```
 
-I'm starting to work on creating installable packages of these versions, but I still have work to do on that.
+On Windows you will need to download and install the the language interpreters/libraries from their respective Web sites: http://perl.org/, http://php.net/, http://www.python.org and http://www.ruby-lang.org/.
 
-Also note: the python code is in 2.x style, I have not converted it to 3.x yet but I plan to.
+I had problems trying to get PHP to work on Windows. For the CLI version they say to install the NTS (Non-Thread Safe) version. It has a dependency on _MSVCR110.dll_ (Visual C++ Redistributable), which I retrieved from [here](http://www.microsoft.com/en-us/download/details.aspx?id=30679#) and installed (both 32-bit and 64-bit versions), but it still complained about the missing dependency. I'm throwing in the towel on that for now.
+
+Work has started but is not yet complete on creating installable packages of these versions.
+
+Also note: the python code is in 2.x style, it has not been converted it to 3.x yet but it is on the TODO list.
