@@ -1,23 +1,29 @@
-I cloned `xsearch` to this path: _~/src/git/xsearch_. This is important to know, because although I've tried to avoid them as much as possible, there are references to the path in some places in the code (e.g. in the shell scripts that run the various versions, and also in the test code) that will need to be adjusted to match a different clone location. From here forward I will refer to the clone path as `$XSEARCH_HOME`.
+The location to where `xsearch` has been cloned will be referenced here as `$XSEARCH_HOME`. By default this location is _~/src/xsearch_. References to a specific path have been kept to a bare minimum in the code, mostly isolated to the specific language config source files and also several of the files in the _scripts_ directory (e.g. _config.sh_, _xsearch.py_). If you wish to clone to a different location, you will need to change the path references in those files.
 
-To run the various language versions, I compile them (when necessary) and create a soft link to the executable or script under _~/bin_, which I have included in the `PATH` environment variable. For example, to run the Haskell version I compiled it and then created the following soft link:
+For each language version that you want to compile/run, you will need to install the compilers/interpreters for those languages, unless the system already has them installed (e.g. Perl, PHP, Python and Ruby on Linux / OSX).
+
+To facilitate compiling the compiled language versions (Clojure, C#, F#, Go, Haskell, Java, Scala), a script called _build.sh_ is provided in the _scripts_ directory (there is also a _build.ps1_ PowerShell script provided for building on Windows). Here's an example of building the Go version:
+
+```sh
+$ $XSEARCH_PATH/scripts/build.sh go
+```
+
+You can also run the build script without a language argument to build all compiled versions in one run.
+
+Where the executables get created depends on the language. Details are provided in the specific language sections below.
+
+You might notice that there is one non-compiled language included in the build script: Node. The reason for this is that in order to run the Node version a dependency must first be installed.
+
+The next step is to point to the executable versions so you can run them on the command line. On Linux and OSX, create soft links to the executables or scripts to a location in your `$PATH`. e.g. under _~/bin_ (provided it is included in the `$PATH`). Here's an example of creating a soft link to run the Haskell version:
 
 ```sh
 $ cd ~/bin
 $ ln -s $XSEARCH_HOME/haskell/hssearch/dist/build/hssearch/hssearch
 ```
 
-In some cases there are bash scripts under the root of some of the language versions to facilitate running that version. I will probably add more of these for consistency.
+Specific language version bash scripts have been provided in some cases to facilitate running those versions (e.g. C#, F#, Java, Scala). More of these may be added later for consistency.
 
-For each language version that you want to compile/run, you will need to install the compilers/interpreters for those languages, unless the system already has them installed (e.g. Perl, PHP, Python and Ruby on Linux / OSX).
-
-There is a script under the _`$XSEARCH_HOME`/scripts_ directory called _build.sh_ that can be used to compile any or all of the compiled language versions. For example, you can build the Haskell version (after installing GHC) by running:
-
-```sh
-$ $XSEARCH_HOME/scripts/build.sh haskell
-```
-
-You can also run it without a language argument to build all compiled versions in one run.
+For running on Windows, _.bat_ files have been provided, which can be copied to somewhere in your `%PATH%`.
 
 Below is some additional info on installing/running some of the specific language versions.
 
@@ -30,7 +36,7 @@ For writing the C# and F# code I use MS Visual Studio on a Windows 7 VM. To comp
 xbuild /p:Configuration=$CONFIGURATION $CSHARP_PATH/CsSearch/CsSearch.sln
 ```
 
-Note that the `CONFIGURATION` variable is currently set to `Debug`, but this can be changed in the script to `Release` to create a release build.
+Note that the `$CONFIGURATION` variable is currently set to `Debug`, but this can be changed in the script to `Release` to create a release build.
 
 To run `cssearch`, I created a soft link to a bash script under _CsSearch_:
 
@@ -39,8 +45,9 @@ $ cd ~/bin
 $ ln -s $XSEARCH_HOME/csharp/CsSearch/cssearch.sh cssearch
 ```
 
-This information is similarly applicable for the F# version.
+Note that it is also (as of recently) possible to build the C# version on Windows using the PowerShell build script.
 
+This information is similarly applicable for the F# version, with one caveat: it is __not__ currently possible to build the F# version on Windows, only using Mono. I have tried the recommended solutions, but at this point I'm going to wait for Windows 10 before trying again.
 
 #### Clojure
 
@@ -71,7 +78,7 @@ $ go get github.com/pmylund/sortutil
 
 After that runs you should see a _github.com_ directory alongside the _elocale.com_ directory under _src_. Now you can proceed to building the `go` version.
 
-To build the `go` version, run the _build.sh_ script under the _scripts_ directory (under the _xsearch_ root directory) like so:
+To build the Go version, run the _build.sh_ script under the _scripts_ directory (under the _xsearch_ root directory) like so:
 
 ```sh
 $ cd $XSEARCH_HOME/scripts
@@ -87,7 +94,7 @@ $ cd ~/bin
 $ ln -s $XSEARCH_HOME/go/bin/gosearch
 ```
 
-Alternatively, you could add `$GOPATH/bin` to `PATH`.
+Alternatively, you could add `$GOPATH/bin` to `$PATH`.
 
 
 #### Haskell
@@ -98,43 +105,36 @@ You can download Haskell from http://www.haskell.org/. After you have run the in
 * `ghci` - the REPL
 * `cabal` - a tool for building, packaging, and managing dependencies
 
-The `hssearch` version has a number of dependencies, which you will use `cabal` to download and install. To start, I recommend running these commands first:
+
+To build the Haskell version, run the build script (_build.sh_ or _build.ps1_) under the _scripts_ directory (under the _xsearch_ root directory), e.g.:
 
 ```sh
-$ cd $XSEARCH_HOME/haskell/hssearch
-$ cabal sandbox init
+$ $XSEARCH_HOME/scripts/build.sh haskell
 ```
 
-This will create a hidden directory called _.cabal-sandbox_, where the dependencies will be downloaded to and built. You can then try compiling from the same directory:
+The build script takes the following steps to build the Haskell version:
 
-```sh
-$ cabal build
-```
+1. Creates a local "sandbox" to where dependencies will be downloaded and built
+2. Downloads and builds all of the dependencies
+3. Copies resource files (_filetypes.xml_ and _searchoptions.xml_) to a local resource file location
+4. Compiles the Haskell version of `xsearch` (`hssearch`)
 
-`cabal` will complain about missing dependencies. You will need to install them. For example, for this specified dependency:
+For details, have a look at the `build_haskell` function in _build.sh_.
 
-```
---dependency='timeit=timeit-1.0.0.0-b5d83acfe823666e0ea6354a3ae30d03'
-```
+After a successful build, there will be a `hssearch` executable under _dist/build/HsSearch/hssearch_, to which you can create a soft link in your `$PATH`.
 
-Run this `cabal` command:
-
-```sh
-$ cabal install timeit
-```
-
-Once all dependencies satisfied, you should be able to build `hssearch` successfully with `cabal build`. This will create the `hssearch` executable under _dist/build/HsSearch/hssearch_, to which I then created a soft link under _~/bin_.
+Note that I have had mixed results trying to compile the Haskell version on Windows. Initially I had success, but newer versions of some of the dependencies seem to be problematic.
 
 
 #### Java / Scala
 
-Maven is the tool used to build and manage dependencies for the Java and Scala versions. You will find _pom.xml_ files at the roots of those source trees.
+[Maven](https://maven.apache.org/) is the tool used to build and manage dependencies for the Java and Scala versions. You will find _pom.xml_ files at the roots of those source trees.
 
-To build the `javasearch` and `scalasearch` versions, it is recommended to use the _scripts/build.sh_ script, because this script copies over needed resource files (_filetypes.xml_ and _searchoptions.xml_) from _shared_ before running the `mvn clean package` command, which will create the executable jar under the _target_ directory.
+To build the `javasearch` and `scalasearch` versions, it is recommended to use the _scripts/build.sh_ script, because this script copies over needed resource files (_filetypes.xml_ and _searchoptions.xml_) from _shared_ before running the `mvn clean package` command, which will create the executable jars under the respective _target_ directories.
 
-To run these versions I have bash scripts at their project levels - _javasearch_ and _scalasearch_ - to which I then create soft links under _~/bin_. Note that you will need to edit those scripts to change the path if `xsearch` is not cloned under _~/src/git/xsearch_.
+Bash scripts are provided at the Maven project levels - _javasearch_ and _scalasearch_ - to which soft links can be created in your `$PATH`. Note that you will need to edit those scripts to change the path if `xsearch` is not cloned to _~/src/xsearch_.
 
-I do plan to switch the Scala version over to SBT but that hasn't happened yet.
+There are plans to switch the Scala version over to SBT but that hasn't happened yet.
 
 #### Node.js
 
@@ -154,7 +154,13 @@ $ cd $XSEARCH_HOME/node
 $ npm install dom-js
 ```
 
-Once that install is complete, you should see a new _node_modules_ directory under the _node_ directory. At this point you should be able to run `nodesearch`; enter `nodesearch` by itself on the command line and you should see the usage text for that version.
+You can also run the build script for the Node version to have it install the dependency:
+
+```sh
+$ $XSEARCH_HOME/scripts/build.sh node
+```
+
+Once the dependency is installed, you should see a _node_modules_ directory under the _node_ directory. At this point you should be able to run `nodesearch`; enter `nodesearch` by itself on the command line and you should see the usage text for that version.
 
 #### Perl / PHP / Python / Ruby
 
@@ -168,7 +174,7 @@ $ ln -s $XSEARCH_PATH/python/pysearch/pysearch.py
 $ ln -s $XSEARCH_PATH/ruby/rbsearch/rbsearch.rb
 ```
 
-On Windows you will need to download and install the the language interpreters/libraries from their respective Web sites: http://perl.org/, http://php.net/, http://www.python.org and http://www.ruby-lang.org/.
+On Windows, you will need to download and install the the language interpreters/libraries from their respective Web sites: http://perl.org/, http://php.net/, http://www.python.org and http://www.ruby-lang.org/. Batch (_.bat_) scripts are provided to run these versions on Windows, just copy the files to somewhere in your `%PATH%`.
 
 I had problems trying to get PHP to work on Windows. For the CLI version they say to install the NTS (Non-Thread Safe) version. It has a dependency on _MSVCR110.dll_ (Visual C++ Redistributable), which I retrieved from [here](http://www.microsoft.com/en-us/download/details.aspx?id=30679#) and installed (both 32-bit and 64-bit versions), but it still complained about the missing dependency. I'm throwing in the towel on that for now.
 
