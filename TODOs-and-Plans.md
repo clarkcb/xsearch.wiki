@@ -6,7 +6,7 @@
 * Rewrite the Python version for Python 3.x
 * Add concurrency to language versions that don't currently have it
 * Add more async/non-blocking calls to the Node.js version
-* Switch from Maven to SBT for Scala
+* Switch Scala build from Maven to SBT
 * Research and implement other performance optimizations in various languages
   (starting with the lesser performers in the benchmark results)
 * ~~Specify which language versions are used~~
