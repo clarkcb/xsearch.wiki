@@ -1,8 +1,9 @@
 ## Current TODOs
 
+* Remove self-timing, rely instead on external timers
 * ~~Upgrade Scala target version from 2.9.2 to 2.11.x~~
 * Switch to [new string formatting style](http://pyformat.info/) in Python
-* Rewrite the Java version for Java 8
+* ~~Rewrite the Java version for Java 8~~
 * Rewrite the Python version for Python 3.x
 * Add concurrency to language versions that don't currently have it
 * Add more async/non-blocking calls to the Node.js version
