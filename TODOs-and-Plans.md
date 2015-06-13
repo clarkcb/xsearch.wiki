@@ -1,5 +1,6 @@
 ## Current TODOs
 
+* Add wiki content about newly-implemented Swift version
 * Remove self-timing, rely instead on external timers
 * ~~Upgrade Scala target version from 2.9.2 to 2.11.x~~
 * Switch to [new string formatting style](http://pyformat.info/) in Python
@@ -90,11 +91,6 @@ Languages that I'm currently considering (listed alphabetically):
   in Smalltalk professionally, and they were huge fans of it. As the OO language
   that influenced the rest I'm pretty interested to see what it's like too.
 
-* [Swift](https://developer.apple.com/swift/) [2] - Another functional/OO hybrid,
-  Apple's replacement for Objective C isn't quite ready for primetime from what
-  I've been hearing, but from the little bit I've read about the language it
-  looks like it'll be nice to work in when they work out the kinks.
-
 * [TypeScript](http://www.typescriptlang.org/) [3] - TypeScript is described
   as a "superset of JavaScript" that you compile down to JavaScript. It includes
   optional static typing, class and interface definitions, function types
@@ -123,6 +119,7 @@ implementations for:
 * Cobol
 * Delphi/Pascal
 * Eiffel
+* Emacs Lisp
 * Forth
 * Fortran
 * PowerShell
