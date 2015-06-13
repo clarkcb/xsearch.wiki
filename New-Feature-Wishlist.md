@@ -1,11 +1,7 @@
 Here's a list of new features that I currently think I might like to add at
 some point:
 
-* Add libmagic support -- this would be a secondary way to determine a file's
-  type if the first (current) approach is unsuccessful. It would be especially
-  useful for files with no extension or files with a "generic" extension (e.g.
+* Add libmagic support -- this would be a secondary way to determine a file's type if the first (current) approach is unsuccessful. It would be especially useful for files with no extension or files with a "generic" extension (e.g.
   _.bak_).
-* Collect all column positions for search pattern matches on binary files --
-  currently only the first search pattern match on binary files is captured
-  and without column positions (byte offsets). It might be useful, however,
-  to know how many times a search pattern matched a binary file's contents.
+* ~~Collect all column positions for search pattern matches on binary files -- currently only the first search pattern match on binary files is captured and without column positions (byte offsets). It might be useful, however, to know how many times a search pattern matched a binary file's contents.~~ Done.
+* Search by file type -- this would be another way to specify the files you want to search, in this case by type. For example, the command-line argument might look like this: "... -T &lt;type&gt; ..." The types would include "text" and "binary", but also finer grained types like "code" and "xml". The "archive" type would not be included since it is the files contained in archive files that are searched, but if -z/--searcharchives was included then files of those types contained in archives would be searched as well. I would probably allow comma-separated lists of types, the same way I do with file extensions currently.
