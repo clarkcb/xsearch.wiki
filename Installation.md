@@ -1,8 +1,31 @@
-The location to where `xsearch` has been cloned will be referenced here as `$XSEARCH_HOME`. By default this location is _~/src/xsearch_. References to a specific path have been kept to a bare minimum in the code, mostly isolated to the specific language config source files and also several of the files in the _scripts_ directory (e.g. _config.sh_, _xsearch.py_). If you wish to clone to a different location, you will need to change the path references in those files.
+Installation of `xsearch` involves these four steps:
 
-For each language version that you want to compile/run, you will need to install the compilers/interpreters for those languages, unless the system already has them installed (e.g. Perl, PHP, Python and Ruby on Linux / OSX).
+1. Clone the project
+2. Install the compilers/interpreters
+3. Compile the compiled language versions
+4. Add executables to `PATH`
 
-To facilitate compiling the compiled language versions (Clojure, C#, F#, Go, Haskell, Java, Scala), a script called _build.sh_ is provided in the _scripts_ directory (there is also a _build.ps1_ PowerShell script provided for building on Windows). Here's an example of building the Go version:
+#### Cloning `xsearch`
+
+Cloning `xsearch` is very straightforward, especially if you are familiar with git/github:
+
+```
+$ git clone https://github.com/clarkcb/xsearch.git
+```
+
+The location that `xsearch` has been cloned to will be referred to as `$XSEARCH_PATH`. It should be noted that certain config and test files (currently) assume a clone path of _~/src/xsearch_, but this is easily changed in the handful of files in which it is defined. Once installed, you can use the following `xsearch` command (Python version used in this example) to find those:
+
+```
+$ cd $XSEARCH_PATH
+$ pysearch.py -x bat,clj,cs,fs,go,hs,java,js,php,pm,ps1,py,rb,scala,sh,swift -s "src[\\/]xsearch" .
+```
+
+#### Installing the compilers/interpreters
+For each language version that you want to compile/run, you will need to install the compilers/interpreters for those languages, unless the system already has them installed (e.g. Perl, PHP, Python and Ruby on Linux / OSX). Additional instructions/info are provided in language-specific sections below.
+
+#### Compiling the compiled language versions
+
+To facilitate compiling the compiled language versions (Clojure, C#, F#, Go, Haskell, Java, Scala, Swift), a script called _build.sh_ is provided in the _scripts_ directory (there is also a _build.ps1_ PowerShell script provided for building on Windows). Here's an example of building the Go version:
 
 ```sh
 $ $XSEARCH_PATH/scripts/build.sh go
@@ -14,16 +37,20 @@ Where the executables get created depends on the language. Details are provided 
 
 You might notice that there is one non-compiled language included in the build script: Node. The reason for this is that in order to run the Node version a dependency must first be installed.
 
-The next step is to point to the executable versions so you can run them on the command line. On Linux and OSX, create soft links to the executables or scripts to a location in your `$PATH`. e.g. under _~/bin_ (provided it is included in the `$PATH`). Here's an example of creating a soft link to run the Haskell version:
+#### Adding executables to `PATH`
+
+The last step in the installation is add the executables to `PATH` environment variable so you can run them from anywhere. On Linux and OSX, I recommend creating soft links to the executables under _~/bin_ (provided it is included in the `$PATH`). Here's an example of creating a soft link to run the Haskell version:
 
 ```sh
 $ cd ~/bin
-$ ln -s $XSEARCH_HOME/haskell/hssearch/dist/build/hssearch/hssearch
+$ ln -s $XSEARCH_PATH/haskell/hssearch/dist/build/hssearch/hssearch
 ```
 
 Specific language version bash scripts have been provided in some cases to facilitate running those versions (e.g. C#, F#, Java, Scala). More of these may be added later for consistency.
 
-For running on Windows, _.bat_ files have been provided, which can be copied to somewhere in your `%PATH%`.
+For running on Windows, _.bat_ files have been provided, which can be copied to somewhere in your `%PATH%`. These might be changed to PowerShell (_.ps1_) scripts in the future.
+
+### Language-specific installation
 
 Below is some additional info on installing/running some of the specific language versions.
 
@@ -42,7 +69,7 @@ To run `cssearch`, I created a soft link to a bash script under _CsSearch_:
 
 ```sh
 $ cd ~/bin
-$ ln -s $XSEARCH_HOME/csharp/CsSearch/cssearch.sh cssearch
+$ ln -s $XSEARCH_PATH/csharp/CsSearch/cssearch.sh cssearch
 ```
 
 Note that it is also (as of recently) possible to build the C# version on Windows using the PowerShell build script.
@@ -59,7 +86,7 @@ To run `cljsearch`, I created a soft link to a bash script under _cljsearch_:
 
 ```sh
 $ cd ~/bin
-$ ln -s $XSEARCH_HOME/clojure/cljsearch/cljsearch
+$ ln -s $XSEARCH_PATH/clojure/cljsearch/cljsearch
 ```
 
 
@@ -67,7 +94,7 @@ $ ln -s $XSEARCH_HOME/clojure/cljsearch/cljsearch
 
 You can download Go from http://golang.org/. After you have installed it you will have the `go` command available; run it by itself to get basic usage instructions.
 
-The "Go work model" is to set a specific, central location on your system for all Go code development and set a `$GOPATH` environment variable that points to that location. Go will expect to find the source files for your projects under a _src_ directory under the `$GOPATH`. You will need to set the `$GOPATH` environment variable to the _`$XSEARCH_HOME`/go_ directory to build the Go version of `xsearch` (`gosearch`).
+The "Go work model" is to set a specific, central location on your system for all Go code development and set a `$GOPATH` environment variable that points to that location. Go will expect to find the source files for your projects under a _src_ directory under the `$GOPATH`. You will need to set the `$GOPATH` environment variable to the _`$XSEARCH_PATH`/go_ directory to build the Go version of `xsearch` (`gosearch`).
 
 `gosearch` also has one 3rd-party dependency, which you will have to retrieve before you can build. Run the following commands to do that.
 
@@ -81,7 +108,7 @@ After that runs you should see a _github.com_ directory alongside the _elocale.c
 To build the Go version, run the _build.sh_ script under the _scripts_ directory (under the _xsearch_ root directory) like so:
 
 ```sh
-$ cd $XSEARCH_HOME/scripts
+$ cd $XSEARCH_PATH/scripts
 $ ./build.sh go
 ```
 
@@ -91,7 +118,7 @@ The compiled executable gets created under _`$GOPATH`/bin_. To run `gosearch`, I
 
 ```sh
 $ cd ~/bin
-$ ln -s $XSEARCH_HOME/go/bin/gosearch
+$ ln -s $XSEARCH_PATH/go/bin/gosearch
 ```
 
 Alternatively, you could add `$GOPATH/bin` to `$PATH`.
@@ -109,7 +136,7 @@ You can download Haskell from http://www.haskell.org/. After you have run the in
 To build the Haskell version, run the build script (_build.sh_ or _build.ps1_) under the _scripts_ directory (under the _xsearch_ root directory), e.g.:
 
 ```sh
-$ $XSEARCH_HOME/scripts/build.sh haskell
+$ $XSEARCH_PATH/scripts/build.sh haskell
 ```
 
 The build script takes the following steps to build the Haskell version:
@@ -150,14 +177,14 @@ $ sudo brew install node
 Once installed, you will also need to install a `nodesearch` dependency before you can run it:
 
 ```sh
-$ cd $XSEARCH_HOME/node
+$ cd $XSEARCH_PATH/node
 $ npm install dom-js
 ```
 
 You can also run the build script for the Node version to have it install the dependency:
 
 ```sh
-$ $XSEARCH_HOME/scripts/build.sh node
+$ $XSEARCH_PATH/scripts/build.sh node
 ```
 
 Once the dependency is installed, you should see a _node_modules_ directory under the _node_ directory. At this point you should be able to run `nodesearch`; enter `nodesearch` by itself on the command line and you should see the usage text for that version.
