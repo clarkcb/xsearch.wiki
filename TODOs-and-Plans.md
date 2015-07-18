@@ -101,12 +101,13 @@ Languages that I'm currently considering (listed alphabetically):
 Other than these languages there are also some "outlier" languages that I
 might consider in the future, given enough free time:
 
-* Ada
-* Julia
-* Kotlin
-* Lua
-* Objective-C
-* Scheme/Racket
+* [Ada](https://en.wikipedia.org/wiki/Ada_(programming_language))
+* [Julia](http://julialang.org/)
+* [Kotlin](http://kotlinlang.org/)
+* [Lua](http://www.lua.org/)
+* [Nim](http://nim-lang.org/)
+* [Objective-C](https://en.wikipedia.org/wiki/Objective-C)
+* [Racket](http://racket-lang.org/)
 
 I'm sure there will be more added to the list. The next list is 
 languages that I'm fairly (or entirely) certain I'll never do
