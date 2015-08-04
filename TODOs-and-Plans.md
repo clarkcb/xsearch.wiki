@@ -13,6 +13,7 @@
   (starting with the lesser performers in the benchmark results)
 * ~~Specify which language versions are used~~
 * Define an actual version of the tool (the output from `xsearch -V`)
+* Switch command line parsing to use popular language libs
 
 ## Longer-term / Tentative TODOs
 
