@@ -1,8 +1,13 @@
-To get the usage text, run any language version of the utility with the "-h|--help" argument. It should look similar to this:
+To get the usage text, run any language version of the utility with the "-h|--help" argument, like this (using Go version in this example):
+```
+$ gosearch -h
+```
+
+The output should look similar to this:
 
 ```
 Usage:
-  <xsearch> [options] -s <searchpattern> <startpath>
+  gosearch [options] -s <searchpattern> <startpath>
 
 Options:
   -1,--firstmatch           Capture only the first file+pattern match
@@ -48,7 +53,7 @@ Options:
   -z,--searcharchives       Search archive files (bz2, gz, tar, zip)
 ```
 
-The `<xsearch>` placeholder above should be replaced with the name of the specific language version name, i.e. one of these:
+Depending on the language version being run, the name of the tool will be one of these:
 
 * Clojure: `cljsearch`
 * C#: `cssearch[.exe]`
