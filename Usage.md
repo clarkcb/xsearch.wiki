@@ -1,4 +1,4 @@
-To get the usage text you can run any language version of the utility without arguments. It should look similar to this:
+To get the usage text, run any language version of the utility with the "-h|--help" argument. It should look similar to this:
 
 ```
 Usage:
