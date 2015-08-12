@@ -8,8 +8,6 @@ Options:
   -1,--firstmatch           Capture only the first file+pattern match
   -a,--allmatches           Capture all matches*
   --archivesonly            Search only archive files (also turns on searcharchives)
-  -B,--linesafter           Number of lines to include after every matched line (default: 0)
-  -b,--linesbefore          Number of lines to include before every matched line (default: 0)
   -d,--in-dirpattern        Specify name pattern for directories to include in search
   -D,--out-dirpattern       Specify name pattern for directories to exclude from search
   --debug                   Set output mode to debug
@@ -22,6 +20,8 @@ Options:
   --in-linesafterpattern    Specify pattern to search the "lines-after" lines on
   --in-linesbeforepattern   Specify pattern to search the "lines-before" lines on
   --includehidden           Include hidden files and directories
+  -L,--linesafter           Number of lines to include after every matched line (default: 0)
+  -l,--linesbefore          Number of lines to include before every matched line (default: 0)
   --linesaftertopattern     Specify pattern to collect lines after up to where pattern matched
   --linesafteruntilpattern  Specify pattern to collect lines after until pattern matched
   --listdirs                Generate a list of the matching directories after searching
@@ -56,12 +56,14 @@ The `<xsearch>` placeholder above should be replaced with the name of the specif
 * Go: `gosearch`
 * Haskell: `hssearch`
 * Java: `javasearch`
-* Node: `nodesearch`
+* JavaScript: `jssearch`
 * Perl: `plsearch.pl`
 * PHP: `phpsearch.php`
 * Python: `pysearch.py`
 * Ruby: `rbsearch.rb`
 * Scala: `scalasearch`
+* Swift: `swiftsearch`
+* TypeScript: `tssearch`
 
 
 ### Example
@@ -73,24 +75,18 @@ Say you want to perform a search according to these settings:
 * lines matching the regex "\bLogin"
 * file names matching the regex "Controller"
 * directory names not matching the regex "temp"
-* tell how long each part of the search process takes (time it)
-* print a list of matching files after
+* print a list of matching files after the search results
 
 
 You would use a command like this (using the Python version in this example):
 
 ```
-pysearch.py -x cs -f "Controller" -D "temp" -s "\bLogin" -t --listfiles .
+pysearch.py -x cs -f "Controller" -D "temp" -s "\bLogin" --listfiles .
 ```
 
 If there were one match, the result output would look something like this:
 
 ```
-Elapsed time for get_search_dirs: 87.359 ms
-Elapsed time for get_search_files: 16.41 ms
-Elapsed time for search_files: 0.003 ms
-Total elapsed time: 103.772 ms
-
 Search results (1):
 ./path/to/CsController.cs: 99 [21:26]: var loginLabel = "Login";
 1 match for "\bLogin"
