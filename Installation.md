@@ -163,9 +163,9 @@ Bash scripts are provided at the Maven project levels - _javasearch_ and _scalas
 
 There are plans to switch the Scala version over to SBT but that hasn't happened yet.
 
-#### Node.js
+#### JavaScript
 
-You must install the Node.js platform to run Node.js JavaScript applications. There are two options for installing Node.js, depending on your OS:
+You must install the Node.js platform to run the JavaScript version. There are two options for installing Node.js, depending on your OS:
 
 1. (any OS) Visit https://nodejs.org and click on the INSTALL button. That will download an installer that can be run to install Node.js.
 2. (OSX) Install via Homebrew using this Terminal command (assumes you already have Homebrew installed, see http://brew.sh if not):
