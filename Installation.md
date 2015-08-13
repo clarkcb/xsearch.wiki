@@ -1,4 +1,4 @@
-Installation of `xsearch` involves these four steps:
+Installation of `xsearch` involves these four macro steps:
 
 1. Clone the project
 2. Install the compilers/interpreters
