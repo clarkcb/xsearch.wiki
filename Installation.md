@@ -208,3 +208,7 @@ I had problems trying to get PHP to work on Windows. For the CLI version they sa
 Work has started but is not yet complete on creating installable packages of these versions.
 
 Also note: the python code is in 2.x style, it has not been converted it to 3.x yet but it is on the TODO list.
+
+#### Swift
+
+To compile and run the Swift version, you need to be on a Mac running OSX Yosemite with a later version of XCode installed (I have 6.4 installed on my system).
