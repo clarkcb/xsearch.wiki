@@ -96,6 +96,7 @@ Other than these languages there are also some "outlier" languages that I
 might consider in the future, given enough free time:
 
 * [Ada](https://en.wikipedia.org/wiki/Ada_(programming_language))
+* [Elm](http://elm-lang.org/)
 * [Julia](http://julialang.org/)
 * [Kotlin](http://kotlinlang.org/)
 * [Lua](http://www.lua.org/)
