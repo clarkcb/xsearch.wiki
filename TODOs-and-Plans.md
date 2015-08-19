@@ -92,13 +92,6 @@ Languages that I'm currently considering (listed alphabetically):
   in Smalltalk professionally, and they were huge fans of it. As the OO language
   that influenced the rest I'm pretty interested to see what it's like too.
 
-* [TypeScript](http://www.typescriptlang.org/) [3] - TypeScript is described
-  as a "superset of JavaScript" that you compile down to JavaScript. It includes
-  optional static typing, class and interface definitions, function types
-  and more. It sounds like the ECMAScript 6 standard will support a lot of these
-  as well, so getting familiar with the TypeScript style does not seem like
-  a waste of time.
-
 Other than these languages there are also some "outlier" languages that I
 might consider in the future, given enough free time:
 
