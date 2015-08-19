@@ -118,7 +118,7 @@ implementations for:
 * Bash
 * BASIC
 * Boo
-* Cobol
+* COBOL
 * Delphi/Pascal
 * Eiffel
 * Emacs Lisp
