@@ -17,7 +17,7 @@ The location that `xsearch` has been cloned to will be referred to as `$XSEARCH_
 
 ```
 $ cd $XSEARCH_PATH
-$ pysearch.py -x bat,clj,cs,fs,go,hs,java,js,php,pm,ps1,py,rb,scala,sh,swift -s "src[\\/]xsearch" .
+$ pysearch.py -x bat,clj,cs,fs,go,hs,java,js,json,ml,php,pm,ps1,py,rb,scala,sh,swift,ts -s "src[\\/]xsearch" .
 ```
 
 #### Installing the compilers/interpreters
