@@ -9,7 +9,7 @@ Here is the current list of languages and versions that `xsearch` is implemented
 * [JavaScript](https://nodejs.org/) - ECMAScript 5.1 (Node.js v4.4.7)
 * [OCaml](http://ocaml.org/) - The OCaml toplevel, version 4.03.0 with [janestreet core](https://ocaml.janestreet.com/ocaml-core/111.28.00/doc/core/)
 * [Perl](http://www.perl.org/) - v5.18.2
-* [PHP](http://php.net/) - PHP 5.5.20 (cli)
+* [PHP](http://php.net/) - PHP 5.5.34 (cli)
 * [Python](https://www.python.org/) - Python 2.7.11
 * [Ruby](https://www.ruby-lang.org/) - ruby 2.0.0p648
 * [Scala](http://www.scala-lang.org/) - 2.11.8
