@@ -14,4 +14,4 @@ Here is the current list of languages and versions that `xsearch` is implemented
 * [Ruby](https://www.ruby-lang.org/) - ruby 2.0.0p648
 * [Scala](http://www.scala-lang.org/) - 2.11.8
 * [Swift](https://developer.apple.com/swift/) - 3
-* [TypeScript](https://nodejs.org/) - 1.5 (Node.js v4.4.7)
+* [TypeScript](https://nodejs.org/) - 1.8.10 (Node.js v4.4.7)
