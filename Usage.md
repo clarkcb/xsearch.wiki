@@ -56,6 +56,7 @@ Options:
 Depending on the language version being run, the name of the tool will be one of these:
 
 * Clojure: `cljsearch`
+* C++: `cppsearch`
 * C#: `cssearch[.exe]`
 * F# `fssearch[.exe]`
 * Go: `gosearch`
