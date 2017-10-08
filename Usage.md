@@ -63,6 +63,8 @@ Depending on the language version being run, the name of the tool will be one of
 * Haskell: `hssearch`
 * Java: `javasearch`
 * JavaScript: `jssearch`
+* Kotlin: `ktsearch`
+* OCaml: `mlsearch`
 * Perl: `plsearch.pl`
 * PHP: `phpsearch.php`
 * Python: `pysearch.py`
