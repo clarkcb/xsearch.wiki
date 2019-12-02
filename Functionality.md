@@ -19,7 +19,6 @@ language. I have three rough functionality groups:
   - Print all matching lines
   - Print unique matching lines
   - Ensure valid SearchSettings
-  - Time the execution
 
 * __Group II__ - Lines before/after functionality (implemented for searching by
   line and also by content)
