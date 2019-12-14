@@ -17,8 +17,8 @@ The following table shows the list of programming languages that `xsearch` is cu
 | Perl        | v5.30.0           | Sublime Text                         |
 | PHP         | 7.3.9             | PhpStorm 2019, Sublime Text          |
 | Python      | 3.6.x             | PyCharm 2019, Sublime Text           |
-| Rust        | 1.39.0            | CLion 2019, Sublime Text             |
 | Ruby        | 2.5.1p57          | RubyMine 2019, Sublime Text          |
+| Rust        | 1.39.0            | CLion 2019, Sublime Text             |
 | Scala       | 2.12.1            | IntelliJ IDEA 2019                   |
 | Swift       | 5.1               | XCode 11.2.1                         |
 | TypeScript  | 3.7.2             | WebStorm 2019, Sublime Text          |
